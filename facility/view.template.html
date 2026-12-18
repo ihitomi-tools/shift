@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日の職場 全体ビュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=M+PLUS+1p:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--fg:#1c2433;--sub:#5b667a;--line:#d5dbe7;--soft:#eef1f8;--accent:#1f5fbf;--f1:#a85a00;--f2:#0b7d6b;--f3:#6b4bc4;--warn:#9a5b00;--warnbg:#fff1d6;--night:#2b3a67;--nightbg:#e3e8fb;
+--font:'BIZ UDPGothic','M PLUS 1p','Hiragino Sans','Yu Gothic UI',sans-serif;--head:'M PLUS 1p','BIZ UDPGothic',sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1119;--card:#171d29;--fg:#f1f4fa;--sub:#b3bed3;--line:#394560;--soft:#1f2735;--accent:#7db0ff;--f1:#ffb454;--f2:#4fe0c4;--f3:#c4a8ff;--warn:#ffcf70;--warnbg:#3a2d10;--night:#c9d4ff;--nightbg:#232c4d}}
+:root[data-theme="dark"]{--bg:#0d1119;--card:#171d29;--fg:#f1f4fa;--sub:#b3bed3;--line:#394560;--soft:#1f2735;--accent:#7db0ff;--f1:#ffb454;--f2:#4fe0c4;--f3:#c4a8ff;--warn:#ffcf70;--warnbg:#3a2d10;--night:#c9d4ff;--nightbg:#232c4d}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:12px 16px 48px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.dayrow{display:flex;align-items:center;gap:8px}
+.dayrow h1{margin:0;font-family:var(--head);font-size:1.5em;font-weight:800;flex:1;text-align:center;line-height:1.2}
+.dayrow h1 small{display:block;font-size:.55em;font-weight:700;color:var(--sub)}
+button{font:inherit;color:inherit}
+.nav{min-width:48px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:1.2em}
+.nav:hover{border-color:var(--accent)}
+.today{min-height:40px;padding:0 14px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;border-radius:20px;cursor:pointer;font-weight:700}
+.strip{display:flex;gap:4px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.chip{flex:none;min-width:40px;padding:3px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);text-align:center;cursor:pointer;line-height:1.2}
+.chip i{display:block;font-style:normal;font-size:.7em;color:var(--sub)}.chip b{font-size:.95em}
+.chip.sun i{color:#c0392b}.chip.sat i{color:#1f5fbf}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}.chip.sel i{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.sel,:root:not([data-theme="light"]) .chip.sel i{color:#0d1119}}
+.chip.has::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--warn);margin:1px auto 0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media (min-width:760px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+h2{margin:0 0 10px;font-family:var(--head);font-size:1.05em;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:.75em;font-weight:700;padding:0 8px;border-radius:6px;background:var(--warnbg);color:var(--warn);line-height:1.7}
+.roof{height:46px;margin:0 -2px -2px;background:var(--soft);border:0;clip-path:polygon(50% 0,100% 100%,0 100%);position:relative;z-index:1;background:color-mix(in srgb,var(--accent) 35%,var(--card))}
+.bld{display:grid;gap:8px;padding:10px;border:2px solid var(--fg);border-radius:4px 4px 0 0;background:var(--soft)}
+.fr{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:stretch}
+.fl{display:grid;place-items:center;border-radius:8px;color:#fff;font-weight:800;font-family:var(--head)}
+.f1 .fl{background:var(--f1)}.f2 .fl{background:var(--f2)}.f3 .fl{background:var(--f3)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fl{color:#0d1119}}
+.pp{min-width:0;padding:6px 8px;border-radius:10px;background:var(--card);border:1.5px solid var(--line)}
+.f1 .pp{border-color:var(--f1)}.f2 .pp{border-color:var(--f2)}.f3 .pp{border-color:var(--f3)}
+.pp i{display:block;font-style:normal;font-size:.72em;color:var(--sub)}
+.pp b{display:block;font-size:1em;font-weight:700;overflow-wrap:anywhere}
+.pp.empty b{color:var(--sub);font-weight:400}
+.pp.dup{outline:2px dashed var(--warn)}
+.note{font-size:.82em;color:var(--sub);margin-top:8px}
+.grp{padding:8px 0;border-top:1px solid var(--line)}.grp:first-of-type{border-top:0;padding-top:0}
+.gh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.gh b{font-family:var(--head);font-size:.98em}.gh span{font-size:.78em;color:var(--sub)}
+.gh .cnt{margin-left:auto;font-weight:700;padding:0 8px;border-radius:6px;background:var(--soft)}
+.gh .cnt.bad{background:var(--warnbg);color:var(--warn)}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.nm{padding:2px 10px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-weight:700}
+.nm small{font-weight:400;color:var(--sub);margin-left:4px}
+.nm.n{background:var(--nightbg);color:var(--night);border-color:transparent}
+.empty2{color:var(--sub);font-size:.9em}
+details.off summary{cursor:pointer;color:var(--sub);padding:6px 0;list-style:none;font-weight:700}
+details.off summary::-webkit-details-marker{display:none}
+.foot{margin-top:18px;font-size:.78em;color:var(--sub)}
+.nodata{padding:40px 12px;text-align:center;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="dayrow">
+  <button class="nav" id="prev" aria-label="前の日">◀</button>
+  <h1 id="title"></h1>
+  <button class="nav" id="next" aria-label="次の日">▶</button>
+  <button class="today" id="tdy">今日</button>
+ </div>
+ <div class="strip" id="strip" role="tablist" aria-label="日にち"></div>
+</header>
+<main id="main"></main>
+<div class="foot" id="foot"></div>
+</div>
+<script>
+var DATA = /*DATA*/{}/*END*/;
+var META = /*META*/{}/*END*/;
+(function(){
+'use strict';
+var DOW='日月火水木金土', PAD=function(n){return n<10?'0'+n:''+n};
+var TAG={'日1':['早番','6:30〜15:30'],'日2':['遅番','11:30〜20:30'],'日3':['日勤①','9:00〜18:00'],'日5':['日勤②','9:00〜18:00'],'日4':['日勤③','9:00〜18:00'],'日8':['日勤（管理・相談）','9:00〜18:00']};
+var NIGHT={'夜勤1':'夜勤①','夜勤2':'夜勤②'};
+var OFF=/^(休み?|希休|有休|公休|産休)$/;
+var EXPECT={'日1':1,'日2':1,'日3':1,'日4':1,'日5':1,'夜勤1':1,'夜勤2':1};
+var FL=/([123])\s*F?\s*(午前|午後)/;
+var months=Object.keys(DATA).sort();
+var cur={ym:null,d:1};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dim(y,m){return new Date(y,m,0).getDate()}
+function dow(y,m,d){return new Date(y,m-1,d).getDay()}
+function sname(n){var t=String(n||'').trim().split(/[\s　]+/).filter(Boolean);if(t.length<2)return t[0]||'';return t.join('').length<=6?t.join(' '):t[0]+' '+t[1]}
+function who(r){return sname(r.name)}
+function dayData(ym,d){
+ var M=DATA[ym];if(!M)return null;var i=d-1,floors={1:{am:[],pm:[]},2:{am:[],pm:[]},3:{am:[],pm:[]}},g={},nights={'夜勤1':[],'夜勤2':[]},ake=[],ns=[],off=[],unk=0;
+ M.rows.forEach(function(r){
+  var c=String(r.cells[i]==null?'':r.cells[i]).trim(),m=FL.exec(c);
+  if(m){floors[m[1]][m[2]==='午前'?'am':'pm'].push(r);return}
+  if(c==='?'||c==='？'){unk++;return}
+  if(TAG[c]){(g[c]=g[c]||[]).push(r);return}
+  if(NIGHT[c]){nights[c].push(r);return}
+  if(c==='明け'){ake.push(r);return}
+  if(/^NS\d?$/i.test(c)){ns.push({r:r,t:c});return}
+  if(OFF.test(c)||c===''){off.push({r:r,t:c||'休み'});return}
+ });
+ return {floors:floors,g:g,nights:nights,ake:ake,ns:ns,off:off,unk:unk,ev:(M.events||{})[String(d)]||[]};
+}
+function chips(list,cls){
+ if(!list.length)return '<span class="empty2">なし</span>';
+ return '<div class="names">'+list.map(function(r){return '<span class="nm'+(cls?' '+cls:'')+'">'+esc(who(r))+(r.block==='派'?'<small>派遣</small>':'')+'</span>'}).join('')+'</div>';
+}
+function floorChip(arr,label){
+ if(!arr.length)return '<div class="pp empty"><i>'+label+'</i><b>—</b></div>';
+ return '<div class="pp'+(arr.length>1?' dup':'')+'"><i>'+label+(arr.length>1?'（'+arr.length+'名）':'')+'</i><b>'+arr.map(function(r){return esc(who(r))}).join('<br>')+'</b></div>';
+}
+function render(){
+ var ym=cur.ym,d=cur.d,p=ym.split('-'),y=+p[0],m=+p[1],D=dayData(ym,d),w=dow(y,m,d);
+ document.getElementById('title').innerHTML=m+'月'+d+'日（'+DOW[w]+'）<small>'+y+'年</small>';
+ document.getElementById('prev').disabled=!neighbor(-1);document.getElementById('next').disabled=!neighbor(1);
+ var s='';for(var k=1;k<=dim(y,m);k++){var ww=dow(y,m,k),ev=((DATA[ym].events||{})[String(k)]||[]).length;
+  s+='<button class="chip'+(ww===0?' sun':ww===6?' sat':'')+(k===d?' sel':'')+(ev?' has':'')+'" data-d="'+k+'" role="tab" aria-selected="'+(k===d)+'"><i>'+DOW[ww]+'</i><b>'+k+'</b></button>'}
+ var st=document.getElementById('strip');st.innerHTML=s;var sel=st.querySelector('.sel');if(sel&&sel.scrollIntoView)st.scrollLeft=sel.offsetLeft-st.clientWidth/2+sel.clientWidth/2;
+ var h='<div class="grid"><section class="card"><h2>階ごとの担当（非常勤・SP）'+D.ev.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</h2><div class="roof" aria-hidden="true"></div><div class="bld">';
+ [3,2,1].forEach(function(f){h+='<div class="fr f'+f+'"><span class="fl">'+f+'F</span>'+floorChip(D.floors[f].am,'午前 6:45〜13:30')+floorChip(D.floors[f].pm,'午後 13:00〜19:00')+'</div>'});
+ h+='</div><div class="note">破線の枠は、同じ枠に2名以上（同行・研修など）の印です。</div></section>';
+ h+='<section class="card"><h2>今日の全体</h2>';
+ ['日8','日1','日2','日3','日5','日4'].forEach(function(t){var a=D.g[t]||[],e=EXPECT[t],bad=e!=null&&a.length!==e;
+  h+='<div class="grp"><div class="gh"><b>'+TAG[t][0]+'</b><span>'+TAG[t][1]+'</span>'+(e!=null?'<span class="cnt'+(bad?' bad':'')+'">'+a.length+'名</span>':'')+'</div>'+chips(a)+'</div>'});
+ [['夜勤1','夜勤①'],['夜勤2','夜勤②']].forEach(function(t){var a=D.nights[t[0]],bad=a.length!==1;
+  h+='<div class="grp"><div class="gh"><b>'+t[1]+'</b><span>16:00〜翌9:00</span><span class="cnt'+(bad?' bad':'')+'">'+a.length+'名</span></div>'+chips(a,'n')+'</div>'});
+ h+='<div class="grp"><div class="gh"><b>夜勤明け</b><span>今朝までの勤務</span></div>'+chips(D.ake)+'</div>';
+ h+='<div class="grp"><div class="gh"><b>看護</b><span>NS1 9:00〜／NS2 9:30〜／NS3 10:00〜</span></div>'+(D.ns.length?'<div class="names">'+D.ns.map(function(x){return '<span class="nm n">'+esc(who(x.r))+'<small>'+esc(x.t)+'</small></span>'}).join('')+'</div>':'<span class="empty2">なし</span>')+'</div>';
+ h+='<details class="off grp"><summary>お休み・休暇の人（'+D.off.length+'名）</summary><div class="names">'+D.off.map(function(x){return '<span class="nm">'+esc(who(x.r))+'<small>'+esc(x.t)+'</small></span>'}).join('')+'</div></details>';
+ if(D.unk)h+='<div class="note">読み取れなかったマスが'+D.unk+'件あります。</div>';
+ h+='</section></div>';
+ document.getElementById('main').innerHTML=h;
+ document.getElementById('foot').textContent=(META.note||'')+(META.built?'　作成: '+META.built:'');
+ try{history.replaceState(null,'','#'+ym+'-'+PAD(d))}catch(e){}
+}
+function neighbor(dir){var p=cur.ym.split('-'),y=+p[0],m=+p[1],d=cur.d+dir;
+ if(d<1){var i=months.indexOf(cur.ym)-1;if(i<0)return null;var q=months[i].split('-');return{ym:months[i],d:dim(+q[0],+q[1])}}
+ if(d>dim(y,m)){var j=months.indexOf(cur.ym)+1;if(j>=months.length)return null;return{ym:months[j],d:1}}
+ return{ym:cur.ym,d:d}}
+function go(n){if(n){cur=n;render()}}
+document.getElementById('prev').onclick=function(){go(neighbor(-1))};
+document.getElementById('next').onclick=function(){go(neighbor(1))};
+document.getElementById('tdy').onclick=function(){setToday(true)};
+document.getElementById('strip').onclick=function(e){var b=e.target.closest('[data-d]');if(b){cur.d=+b.getAttribute('data-d');render()}};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(neighbor(-1));else if(e.key==='ArrowRight')go(neighbor(1))});
+function setToday(force){var t=new Date(),ym=t.getFullYear()+'-'+PAD(t.getMonth()+1);
+ if(DATA[ym]){cur={ym:ym,d:t.getDate()};render();return true}
+ if(force)alert('今日の日付の表は、まだ入っていません。');return false}
+var hm=/^#(\d{4}-\d{2})-(\d{1,2})$/.exec(location.hash);
+if(!months.length){document.getElementById('main').innerHTML='<div class="nodata">表のデータが入っていません。</div>'}
+else if(hm&&DATA[hm[1]]){cur={ym:hm[1],d:Math.min(+hm[2],dim(+hm[1].slice(0,4),+hm[1].slice(5)))};render()}
+else if(!setToday(false)){var last=months[months.length-1];cur={ym:last,d:1};render()}
+})();
+</script>
+</body>
+</html>
